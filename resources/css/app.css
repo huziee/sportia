@@ -1,0 +1,208 @@
+:root {
+    --page-bg: linear-gradient(135deg, #f7efe4 0%, #f0dfcf 45%, #dfeaf3 100%);
+    --surface: rgba(255, 248, 239, 0.88);
+    --surface-strong: rgba(255, 251, 246, 0.96);
+    --line: rgba(116, 95, 78, 0.12);
+    --text: #3b3028;
+    --muted: #7a6a5e;
+    --accent: #d06f4b;
+    --accent-dark: #b55734;
+    --sky: #8faec4;
+    --shadow-soft: 14px 14px 30px rgba(162, 133, 104, 0.18), -10px -10px 24px rgba(255, 255, 255, 0.72);
+    --shadow-pressed: inset 8px 8px 16px rgba(196, 173, 147, 0.2), inset -8px -8px 16px rgba(255, 255, 255, 0.8);
+}
+
+body {
+    margin: 0;
+    min-height: 100vh;
+    font-family: 'Manrope', sans-serif;
+    color: var(--text);
+    background: var(--page-bg);
+}
+
+a {
+    color: inherit;
+}
+
+.font-display {
+    font-family: 'Sora', sans-serif;
+}
+
+.game-shell {
+    position: relative;
+    overflow-x: hidden;
+}
+
+.game-shell::before,
+.game-shell::after {
+    content: '';
+    position: fixed;
+    inset: auto;
+    border-radius: 999px;
+    filter: blur(10px);
+    opacity: 0.55;
+    z-index: -1;
+}
+
+.game-shell::before {
+    width: 280px;
+    height: 280px;
+    top: 8%;
+    right: -80px;
+    background: rgba(208, 111, 75, 0.25);
+}
+
+.game-shell::after {
+    width: 240px;
+    height: 240px;
+    bottom: 6%;
+    left: -60px;
+    background: rgba(143, 174, 196, 0.26);
+}
+
+.clay-card,
+.game-board,
+.clay-input,
+.clay-button,
+.clay-stat,
+.sidebar-card {
+    border: 1px solid var(--line);
+    border-radius: 28px;
+    background: var(--surface);
+    box-shadow: var(--shadow-soft);
+}
+
+.clay-card {
+    backdrop-filter: blur(12px);
+}
+
+.clay-button {
+    background: linear-gradient(145deg, #fbf4ec, #ead7c4);
+    color: var(--text);
+    font-weight: 700;
+    border: 0;
+    padding: 0.85rem 1.25rem;
+    transition: transform 0.2s ease, box-shadow 0.2s ease;
+}
+
+.clay-button:hover {
+    transform: translateY(-1px);
+}
+
+.clay-button.is-accent {
+    color: #fff;
+    background: linear-gradient(145deg, var(--accent), var(--accent-dark));
+}
+
+.clay-input {
+    border: 0;
+    padding: 0.95rem 1rem;
+    width: 100%;
+    box-shadow: var(--shadow-pressed);
+}
+
+.game-grid {
+    display: grid;
+    gap: 1rem;
+}
+
+.game-grid.ttt,
+.game-grid.sos {
+    grid-template-columns: repeat(3, minmax(0, 1fr));
+}
+
+.game-tile {
+    aspect-ratio: 1;
+    border: 0;
+    border-radius: 24px;
+    background: var(--surface-strong);
+    box-shadow: var(--shadow-soft);
+    font-family: 'Sora', sans-serif;
+    font-size: clamp(1.6rem, 4vw, 2.5rem);
+    font-weight: 700;
+    color: var(--text);
+}
+
+.game-tile:disabled {
+    opacity: 0.88;
+}
+
+.hero-badge {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.5rem 0.9rem;
+    border-radius: 999px;
+    background: rgba(255, 255, 255, 0.55);
+    border: 1px solid rgba(116, 95, 78, 0.1);
+}
+
+.ads-placeholder {
+    padding: 1.25rem;
+    border-radius: 24px;
+    background: repeating-linear-gradient(-45deg,
+            rgba(208, 111, 75, 0.08),
+            rgba(208, 111, 75, 0.08) 14px,
+            rgba(143, 174, 196, 0.08) 14px,
+            rgba(143, 174, 196, 0.08) 28px);
+    border: 1px dashed rgba(116, 95, 78, 0.35);
+}
+
+.navbar-blur {
+    background: rgba(247, 239, 228, 0.8);
+    backdrop-filter: blur(12px);
+    border-bottom: 1px solid rgba(116, 95, 78, 0.12);
+}
+
+.admin-shell {
+    min-height: 100vh;
+    background: #f4f6fa;
+}
+
+.admin-sidebar {
+    width: 280px;
+    background: #132238;
+    color: #d9e5f3;
+}
+
+.admin-sidebar a {
+    color: inherit;
+    text-decoration: none;
+}
+
+.admin-sidebar .nav-link {
+    color: #d9e5f3;
+    border-radius: 12px;
+}
+
+.admin-sidebar .nav-link.active,
+.admin-sidebar .nav-link:hover {
+    background: rgba(255, 255, 255, 0.12);
+}
+
+.admin-topbar {
+    background: #fff;
+    border-bottom: 1px solid #e7edf5;
+}
+
+.fade-up {
+    animation: fadeUp 0.45s ease both;
+}
+
+@keyframes fadeUp {
+    from {
+        opacity: 0;
+        transform: translateY(10px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+@media (max-width: 991px) {
+    .admin-sidebar {
+        width: 100%;
+    }
+}
